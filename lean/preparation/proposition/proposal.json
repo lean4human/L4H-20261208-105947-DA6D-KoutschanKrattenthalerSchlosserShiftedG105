@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $x\\in\\mathbb{Q}$ and $p\\in\\mathbb{Z}$, use the generalized binomial coefficient of equation (1.2).\n\n$$\n\\binom{x}{p}=\n\\begin{cases}\n\\dfrac{\\prod_{r=0}^{p-1}(x-r)}{p!},&p\\ge0,\\\\\n0,&p<0.\n\\end{cases}\n$$",
+      "id": "binomial-convention",
+      "lean_fragment": "noncomputable def ShiftedG105.binom (x : ℚ) (p : ℤ) : ℚ :=\n  if p < 0 then 0 else Ring.choose x p.toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integer shifts $\\alpha,\\beta,\\gamma,\\delta$ and an integer $n\\ge1$, define the rational determinant by\n\n$$\nG_{\\alpha,\\beta,\\gamma,\\delta}(n)=\n\\det_{0\\le i,j<n}\\left(\n2^{i+\\beta}\\binom{i+4j+\\gamma}{4j+\\alpha}\n+\\binom{-i+4j+\\delta}{4j+\\alpha}\n\\right).\n$$",
+      "id": "determinant-definition",
+      "lean_fragment": "noncomputable def ShiftedG105.G (α β γ δ : ℤ) (n : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin n =>\n    (2 : ℚ) ^ ((i : ℤ) + β) *\n      ShiftedG105.binom ((i : ℚ) + 4 * (j : ℚ) + γ) (4 * (j : ℤ) + α) +\n    ShiftedG105.binom (-(i : ℚ) + 4 * (j : ℚ) + δ) (4 * (j : ℤ) + α)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\prod_{k=1}^{n}\n\\frac{(2k-1)(4k-3)(4k-1)\\,\\Gamma(6k)\\,\\Gamma\\!\\left(\\frac{k+3}{4}\\right)}\n{k(k+1)(k+2)(3k-1)\\,\\Gamma(5k-1)\\,\\Gamma\\!\\left(\\frac{5k+3}{4}\\right)}.",
+      "id": "gamma-factor",
+      "lean_fragment": "noncomputable def ShiftedG105.factor (k : ℝ) : ℝ :=\n  ((2 * k - 1) * (4 * k - 3) * (4 * k - 1) *\n    Real.Gamma (6 * k) * Real.Gamma ((k + 3) / 4)) /\n  (k * (k + 1) * (k + 2) * (3 * k - 1) *\n    Real.Gamma (5 * k - 1) * Real.Gamma ((5 * k + 3) / 4))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that, for every integer $n\\ge1$, the determinant with shifts $(0,2,3,-1)$ has the following value.\n\n$$\nG_{0,2,3,-1}(n)\n=\\prod_{k=1}^{n}\n\\frac{(2k-1)(4k-3)(4k-1)\\,\\Gamma(6k)\\,\\Gamma\\!\\left(\\frac{k+3}{4}\\right)}\n{k(k+1)(k+2)(3k-1)\\,\\Gamma(5k-1)\\,\\Gamma\\!\\left(\\frac{5k+3}{4}\\right)}.\n$$",
+      "id": "identity-10-5",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (ShiftedG105.G 0 2 3 (-1) n : ℝ) =\n      ∏ i ∈ Finset.Icc 1 n, ShiftedG105.factor (i : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a098b5494d0f9d1c09895de0fff96e90b29f0a44",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the full gamma-product evaluation for the shifted determinant in equation (10.5), for every positive size.",
+      "credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser proposed equation (10.5) in arXiv:2401.08481v1 on 16 January 2024.",
+      "motivation": "Section 10 gives conjectural closed evaluations for several binomial determinants with 4j in the entries and four integer shifts.",
+      "statement": "The conjecture asserts that, for every integer $n\\ge1$, the determinant with shifts $(0,2,3,-1)$ has the following value.\n\n$$\nG_{0,2,3,-1}(n)\n=\\prod_{k=1}^{n}\n\\frac{(2k-1)(4k-3)(4k-1)\\,\\Gamma(6k)\\,\\Gamma\\!\\left(\\frac{k+3}{4}\\right)}\n{k(k+1)(k+2)(3k-1)\\,\\Gamma(5k-1)\\,\\Gamma\\!\\left(\\frac{5k+3}{4}\\right)}.\n$$",
+      "title": "Koutschan–Krattenthaler–Schlosser Conjecture 23, equation (10.5) on a shifted determinant"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题写出了式 (10.5) 的完整 Gamma 乘积求值，涵盖每个正整数阶数。",
+      "credit": "Christoph Koutschan、Christian Krattenthaler 和 Michael J. Schlosser 于 2024 年 1 月 16 日在 arXiv:2401.08481v1 提出式 (10.5)。",
+      "motivation": "论文第 10 节考察矩阵元含 4j 和四个整数移位参数的二项式系数行列式，并给出若干闭式求值猜想。",
+      "statement": "猜想对每个整数 $n\\ge1$，参数为 $(0,2,3,-1)$ 的移位行列式具有下列乘积值。\n\n$$\nG_{0,2,3,-1}(n)\n=\\prod_{k=1}^{n}\n\\frac{(2k-1)(4k-3)(4k-1)\\,\\Gamma(6k)\\,\\Gamma\\!\\left(\\frac{k+3}{4}\\right)}\n{k(k+1)(k+2)(3k-1)\\,\\Gamma(5k-1)\\,\\Gamma\\!\\left(\\frac{5k+3}{4}\\right)}.\n$$",
+      "title": "Koutschan–Krattenthaler–Schlosser 猜想 23 式 (10.5) 的移位行列式求值"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105947-DA6D-KoutschanKrattenthalerSchlosserShiftedG105",
+  "review_scope": {
+    "boundary_cases": "At n = 1, both sides are 5. The fixed lower binomial index is 4j, with j = 0 giving the empty falling product 1. The Gamma ratio is defined at every allowed index because its denominator is positive.",
+    "correspondence": {
+      "conclusion": "G with shifts (0,2,3,−1), viewed in ℝ, equals the product in equation (10.5) over k = 1 through n.",
+      "correspondence": "Fin n gives the zero-based indices. Rational arithmetic realizes the determinant exactly, then the cast places its value in the real equality. The shifts, four Gamma arguments, rational prefactor and inclusive product bounds agree with the source.",
+      "definitions": "The generalized binomial definition is equation (1.2) on p. 1. The four-parameter determinant is defined immediately before Proposition 22 on p. 32. Gamma is the Euler gamma function.",
+      "hypotheses": "For every integer n ≥ 1, represented in Lean by n : ℕ and the hypothesis 1 ≤ n.",
+      "reviewer": "site-review-YMu2S7vF2suY-tJ6KROLtcppeT94xWL7_XYKKSNQRDM",
+      "scope": "Equation (10.5) is the first product formula of Conjecture 23. Equations (10.6)–(10.9) evaluate other determinants. Equations (10.10)–(10.12) are relations among other determinants.",
+      "source_statement": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.5), printed and PDF page 33."
+    },
+    "dependencies": "Mathlib imports Gamma.Basic, Matrix.Determinant.Basic and RingTheory.Binomial supply Real.Gamma, Matrix.det and Ring.choose, respectively. The frozen target elaborated with Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Matrix indices use Fin n, shifts and the exponent are integers, and the matrix entries are rational. The product, Gamma function and final equality are real.",
+    "nonvacuity": "The hypothesis has the witness n = 1. Every allowed n gives a finite square matrix and a finite product with positive denominator factors.",
+    "preparer": "site-publication-a098b5494d0f9d1c09895de0fff96e90b29f0a44",
+    "reviewer": "site-review-YMu2S7vF2suY-tJ6KROLtcppeT94xWL7_XYKKSNQRDM",
+    "source_sha256": "28cd358003c2802302ee831d3c241b5099564399457f1b51883ce0086398ff74",
+    "target_digest": "f5abe839fad3f0d49706bce381219fc5e5d8256dcad85082635866c1e02539ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Koutschan",
+      "Christian Krattenthaler",
+      "Michael J. Schlosser"
+    ],
+    "locator": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.5), p. 33.",
+    "path": "README.md",
+    "prior_credit": "Koutschan, Krattenthaler, and Schlosser proposed equation (10.5) as part of Conjecture 23 in the 2024 preprint.\n\nKoutschan、Krattenthaler 和 Schlosser 在 2024 年预印本中把式 (10.5) 作为猜想 23 的一项提出。",
+    "revision": "a098b5494d0f9d1c09895de0fff96e90b29f0a44",
+    "sha256": "28cd358003c2802302ee831d3c241b5099564399457f1b51883ce0086398ff74"
+  },
+  "source_digest": "28cd358003c2802302ee831d3c241b5099564399457f1b51883ce0086398ff74",
+  "sources": {
+    "README.md": {
+      "sha256": "28cd358003c2802302ee831d3c241b5099564399457f1b51883ce0086398ff74"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.Binomial\n\nopen scoped BigOperators\n\n/-- The generalized binomial coefficient of equation (1.2). -/\nnoncomputable def ShiftedG105.binom (x : ℚ) (p : ℤ) : ℚ :=\n  if p < 0 then 0 else Ring.choose x p.toNat\n\n/-- The four-parameter determinant defined in Section 10. -/\nnoncomputable def ShiftedG105.G (α β γ δ : ℤ) (n : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin n =>\n    (2 : ℚ) ^ ((i : ℤ) + β) *\n      ShiftedG105.binom ((i : ℚ) + 4 * (j : ℚ) + γ) (4 * (j : ℤ) + α) +\n    ShiftedG105.binom (-(i : ℚ) + 4 * (j : ℚ) + δ) (4 * (j : ℤ) + α)).det\n\n/-- The factor with index k in the product in equation (10.5). -/\nnoncomputable def ShiftedG105.factor (k : ℝ) : ℝ :=\n  ((2 * k - 1) * (4 * k - 3) * (4 * k - 1) *\n    Real.Gamma (6 * k) * Real.Gamma ((k + 3) / 4)) /\n  (k * (k + 1) * (k + 2) * (3 * k - 1) *\n    Real.Gamma (5 * k - 1) * Real.Gamma ((5 * k + 3) / 4))\n\n/-- Koutschan, Krattenthaler and Schlosser, Conjecture 23, equation (10.5). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (ShiftedG105.G 0 2 3 (-1) n : ℝ) =\n      ∏ i ∈ Finset.Icc 1 n, ShiftedG105.factor (i : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "f5abe839fad3f0d49706bce381219fc5e5d8256dcad85082635866c1e02539ea"
+  },
+  "target_id": "proposition"
+}

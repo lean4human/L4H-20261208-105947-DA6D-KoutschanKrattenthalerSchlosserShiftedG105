@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1, both sides are 5. The fixed lower binomial index is 4j, with j = 0 giving the empty falling product 1. The Gamma ratio is defined at every allowed index because its denominator is positive.",
+      "clause": "binomial-convention",
+      "conclusion": "Both branches agree with equation (1.2), including the falling product for negative upper arguments.",
+      "definitions": "For nonnegative p, Ring.choose x p.toNat is the falling factorial divided by p!. The negative branch gives zero.",
+      "dependencies": "Mathlib imports Gamma.Basic, Matrix.Determinant.Basic and RingTheory.Binomial supply Real.Gamma, Matrix.det and Ring.choose, respectively. The frozen target elaborated with Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The conditional uses the sign of the integer index p.",
+      "nonvacuity": "The hypothesis has the witness n = 1. Every allowed n gives a finite square matrix and a finite product with positive denominator factors.",
+      "quantifiers": "Every matrix entry uses an integer lower index and a rational upper argument.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser proposed equation (10.5) in arXiv:2401.08481v1 on 16 January 2024.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1, both sides are 5. The fixed lower binomial index is 4j, with j = 0 giving the empty falling product 1. The Gamma ratio is defined at every allowed index because its denominator is positive.",
+      "clause": "determinant-definition",
+      "conclusion": "This is the four-parameter determinant immediately before Proposition 22.",
+      "definitions": "The weights, upper arguments, and common lower index are respectively 2^(i+β), i+4j+γ and −i+4j+δ, and 4j+α. Matrix.det uses the rational entries.",
+      "dependencies": "Mathlib imports Gamma.Basic, Matrix.Determinant.Basic and RingTheory.Binomial supply Real.Gamma, Matrix.det and Ring.choose, respectively. The frozen target elaborated with Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The formula uses n ≥ 1 and the conjecture specializes the shifts to (0,2,3,−1).",
+      "nonvacuity": "The hypothesis has the witness n = 1. Every allowed n gives a finite square matrix and a finite product with positive denominator factors.",
+      "quantifiers": "Both row and column indices run independently from 0 through n−1. The four shifts are integers.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser proposed equation (10.5) in arXiv:2401.08481v1 on 16 January 2024.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1, both sides are 5. The fixed lower binomial index is 4j, with j = 0 giving the empty falling product 1. The Gamma ratio is defined at every allowed index because its denominator is positive.",
+      "clause": "gamma-factor",
+      "conclusion": "The Real.Gamma values and the real quotient match the single factor of (10.5).",
+      "definitions": "The numerator is (2k−1)(4k−3)(4k−1) times Gamma(6k) Gamma((k+3)/4). The denominator is k(k+1)(k+2)(3k−1) times Gamma(5k−1) Gamma((5k+3)/4).",
+      "dependencies": "Mathlib imports Gamma.Basic, Matrix.Determinant.Basic and RingTheory.Binomial supply Real.Gamma, Matrix.det and Ring.choose, respectively. The frozen target elaborated with Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Each product index k satisfies k ≥ 1. All four Gamma arguments and every denominator factor are positive.",
+      "nonvacuity": "The hypothesis has the witness n = 1. Every allowed n gives a finite square matrix and a finite product with positive denominator factors.",
+      "quantifiers": "The local factor is evaluated at the real image of every integer k from 1 to n.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser proposed equation (10.5) in arXiv:2401.08481v1 on 16 January 2024.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1, both sides are 5. The fixed lower binomial index is 4j, with j = 0 giving the empty falling product 1. The Gamma ratio is defined at every allowed index because its denominator is positive.",
+      "clause": "identity-10-5",
+      "conclusion": "The determinant equals the product of those exact factors. The entire equation (10.5) is present.",
+      "definitions": "The determinant G with shifts (0,2,3,−1) is cast from the rationals into the reals. Finset.Icc includes both endpoints 1 and n.",
+      "dependencies": "Mathlib imports Gamma.Basic, Matrix.Determinant.Basic and RingTheory.Binomial supply Real.Gamma, Matrix.det and Ring.choose, respectively. The frozen target elaborated with Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The only size hypothesis is 1 ≤ n.",
+      "nonvacuity": "The hypothesis has the witness n = 1. Every allowed n gives a finite square matrix and a finite product with positive denominator factors.",
+      "quantifiers": "The proposition is quantified over every positive integer n.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser proposed equation (10.5) in arXiv:2401.08481v1 on 16 January 2024.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ce03d658a5994325309a7e85a7a15b1652fe38c43429c0b1650b3410ef3fa86",
+  "repository": "lean4human/L4H-20261208-105947-DA6D-KoutschanKrattenthalerSchlosserShiftedG105",
+  "reviewer_operation": "site-review-YMu2S7vF2suY-tJ6KROLtcppeT94xWL7_XYKKSNQRDM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the arXiv v1 PDF and HTML at equation (1.2), the definition of G, and equation (10.5), with the bilingual publication, the fixed manuscript, and the registered Lean target. The target captures both sides of equation (10.5) for all n ≥ 1. Section 11 lists the closed evaluations as conjectural. Proposition 22 uses the different tuple (4,2,3,−1) in its equation (10.2). The pinned TrureTuring declarations cover (10.10)–(10.12), and Chen, Chern and Yoshida's Theorem 5.1 covers (10.8) and (10.9).",
+  "source_digest": "28cd358003c2802302ee831d3c241b5099564399457f1b51883ce0086398ff74",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这个恒等式给出每个阶数的移位行列式的闭式乘积，也给出相邻两阶行列式之比的明确公式。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1, both sides are 5. The fixed lower binomial index is 4j, with j = 0 giving the empty falling product 1. The Gamma ratio is defined at every allowed index because its denominator is positive.",
+        "correspondence": {
+          "conclusion": "G with shifts (0,2,3,−1), viewed in ℝ, equals the product in equation (10.5) over k = 1 through n.",
+          "correspondence": "Fin n gives the zero-based indices. Rational arithmetic realizes the determinant exactly, then the cast places its value in the real equality. The shifts, four Gamma arguments, rational prefactor and inclusive product bounds agree with the source.",
+          "definitions": "The generalized binomial definition is equation (1.2) on p. 1. The four-parameter determinant is defined immediately before Proposition 22 on p. 32. Gamma is the Euler gamma function.",
+          "hypotheses": "For every integer n ≥ 1, represented in Lean by n : ℕ and the hypothesis 1 ≤ n.",
+          "reviewer": "site-review-YMu2S7vF2suY-tJ6KROLtcppeT94xWL7_XYKKSNQRDM",
+          "scope": "Equation (10.5) is the first product formula of Conjecture 23. Equations (10.6)–(10.9) evaluate other determinants. Equations (10.10)–(10.12) are relations among other determinants.",
+          "source_statement": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.5), printed and PDF page 33."
+        },
+        "dependencies": "Mathlib imports Gamma.Basic, Matrix.Determinant.Basic and RingTheory.Binomial supply Real.Gamma, Matrix.det and Ring.choose, respectively. The frozen target elaborated with Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Matrix indices use Fin n, shifts and the exponent are integers, and the matrix entries are rational. The product, Gamma function and final equality are real.",
+        "evidence": {
+          "audit_sha256": "cb6e521030422e5a7c2a7da997d5e2676ed3d2c3b8436c05f005f2607d2e3d24",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ce03d658a5994325309a7e85a7a15b1652fe38c43429c0b1650b3410ef3fa86"
+        },
+        "nonvacuity": "The hypothesis has the witness n = 1. Every allowed n gives a finite square matrix and a finite product with positive denominator factors.",
+        "preparer": "site-publication-a098b5494d0f9d1c09895de0fff96e90b29f0a44",
+        "reviewer": "site-review-YMu2S7vF2suY-tJ6KROLtcppeT94xWL7_XYKKSNQRDM",
+        "source_sha256": "28cd358003c2802302ee831d3c241b5099564399457f1b51883ce0086398ff74",
+        "target_digest": "f5abe839fad3f0d49706bce381219fc5e5d8256dcad85082635866c1e02539ea"
+      },
       "source": {
         "authors": [
           "Christoph Koutschan",
@@ -36,7 +60,7 @@
         "revision": "a098b5494d0f9d1c09895de0fff96e90b29f0a44",
         "sha256": "28cd358003c2802302ee831d3c241b5099564399457f1b51883ce0086398ff74"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f5abe839fad3f0d49706bce381219fc5e5d8256dcad85082635866c1e02539ea"
     }
   }
