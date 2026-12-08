@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-105947-DA6D-KoutschanKrattenthalerSchlosserShiftedG105",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The conjecture asserts that, for every integer $n\\ge1$, the determinant with shifts $(0,2,3,-1)$ has the following value.\n\n$$\nG_{0,2,3,-1}(n)\n=\\prod_{k=1}^{n}\n\\frac{(2k-1)(4k-3)(4k-1)\\,\\Gamma(6k)\\,\\Gamma\\!\\left(\\frac{k+3}{4}\\right)}\n{k(k+1)(k+2)(3k-1)\\,\\Gamma(5k-1)\\,\\Gamma\\!\\left(\\frac{5k+3}{4}\\right)}.\n$$",
+          "title": "Koutschan–Krattenthaler–Schlosser Conjecture 23, equation (10.5) on a shifted determinant",
+          "value": "This gives a closed product for the shifted determinant at every size and an explicit ratio of successive values."
+        },
+        "zh": {
+          "statement": "猜想对每个整数 $n\\ge1$，参数为 $(0,2,3,-1)$ 的移位行列式具有下列乘积值。\n\n$$\nG_{0,2,3,-1}(n)\n=\\prod_{k=1}^{n}\n\\frac{(2k-1)(4k-3)(4k-1)\\,\\Gamma(6k)\\,\\Gamma\\!\\left(\\frac{k+3}{4}\\right)}\n{k(k+1)(k+2)(3k-1)\\,\\Gamma(5k-1)\\,\\Gamma\\!\\left(\\frac{5k+3}{4}\\right)}.\n$$",
+          "title": "Koutschan–Krattenthaler–Schlosser 猜想 23 式 (10.5) 的移位行列式求值",
+          "value": "这个恒等式给出每个阶数的移位行列式的闭式乘积，也给出相邻两阶行列式之比的明确公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Koutschan",
+          "Christian Krattenthaler",
+          "Michael J. Schlosser"
+        ],
+        "locator": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.5), p. 33.",
+        "path": "README.md",
+        "prior_credit": "Koutschan, Krattenthaler, and Schlosser proposed equation (10.5) as part of Conjecture 23 in the 2024 preprint.\n\nKoutschan、Krattenthaler 和 Schlosser 在 2024 年预印本中把式 (10.5) 作为猜想 23 的一项提出。",
+        "revision": "a098b5494d0f9d1c09895de0fff96e90b29f0a44",
+        "sha256": "28cd358003c2802302ee831d3c241b5099564399457f1b51883ce0086398ff74"
+      },
+      "state": "preparing",
+      "target_digest": "f5abe839fad3f0d49706bce381219fc5e5d8256dcad85082635866c1e02539ea"
+    }
+  }
 }
